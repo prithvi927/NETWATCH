@@ -4,7 +4,10 @@ import * as topojson from "topojson-client"
 import countries from "world-atlas/countries-110m.json"
 
 
-function Globe({ result }) {
+function Globe({
+  result,
+  onAnimationComplete
+}) {
 
   console.log("RESULT:", JSON.stringify(result))
 
@@ -368,6 +371,11 @@ rotationResumeTimeout = setTimeout(() => {
 
   globe.controls().autoRotate = true
   globe.controls().autoRotateSpeed = 1.2
+
+   if (onAnimationComplete) {
+    onAnimationComplete()
+  }
+
 
 },  14000)
  

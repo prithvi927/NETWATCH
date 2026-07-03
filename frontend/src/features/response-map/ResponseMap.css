@@ -1,0 +1,48 @@
+.response-map-page {
+
+    width: 100%;
+    min-height: 100vh;
+
+    background: #000814;
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.response-map-header {
+
+    text-align: center;
+
+    padding: 24px 0;
+}
+
+.response-map-content {
+
+    flex: 1;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.globe-container {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.result-panel {
+
+    display: none;
+}
