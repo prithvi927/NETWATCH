@@ -1,4 +1,313 @@
+
+
+/* =================================
+   NETWATCH — RESPONSE MAP
+================================= */
+* {
+  box-sizing: border-box;
+}
+
 .response-map-page {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(15, 52, 100, 0.16),
+      transparent 55%
+    ),
+    #020814;
+
+  color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* HEADER */
+
+.response-map-header {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  text-align: center;
+  padding: 24px 20px 10px;
+}
+
+.response-map-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+  color: #f8fafc;
+}
+
+.response-map-header p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #7f96b5;
+  overflow-wrap: anywhere;
+}
+
+/* MAIN STAGE (Desktop Split) */
+
+.response-map-content {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 30px 20px;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+
+  overflow: hidden;
+}
+
+/* GLOBE CONTAINER & SLIDE-TO-RIGHT ANIMATION */
+
+.globe-container,
+.globe-container.shifted {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  min-height: 450px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: visible;
+  z-index: 5;
+
+  /* Animation: Starts centered, waits, then glides right */
+  animation: globeCenterToRight 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.globe-container > div {
+  width: min(620px, 45vw) !important;
+  max-width: 620px !important;
+  height: min(620px, 45vw) !important;
+  max-height: 620px !important;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transform: none;
+  background: transparent !important;
+}
+
+.globe-container canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+/* STATS PANEL & SLIDE-IN-FROM-LEFT ANIMATION */
+
+.result-panel {
+  display: none;
+}
+
+.result-panel.visible {
+  display: block;
+  position: relative;
+  z-index: 10;
+
+  flex: 0 0 500px;
+  width: 500px;
+  max-width: 45vw;
+  max-height: calc(100vh - 160px);
+
+  padding: 22px;
+  overflow-y: auto;
+
+  background: rgba(5, 17, 36, 0.94);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  border-radius: 18px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    0 0 35px rgba(30, 100, 220, 0.07);
+
+  backdrop-filter: blur(22px);
+
+  /* Animation: Enters after the globe starts moving */
+  animation: statsSlideIn 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* KEYFRAMES */
+
+@keyframes globeCenterToRight {
+  0% {
+    /* Initially pulled left so it sits dead-center on the screen */
+    transform: translateX(calc(25vw - 15px));
+  }
+  60% {
+    /* Hold dead-center for ~1.5s while spinning */
+    transform: translateX(calc(25vw - 15px));
+  }
+  100% {
+    /* Smoothly slide to its natural right column */
+    transform: translateX(0);
+  }
+}
+
+@keyframes statsSlideIn {
+  0%,
+  65% {
+    opacity: 0;
+    transform: translateX(-40px);
+    pointer-events: none;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+}
+
+/* PANEL INNER CONTENT */
+
+.result-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.result-panel-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.result-panel-heading span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #60a5fa;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.result-grade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  border-radius: 11px;
+  background: rgba(30, 64, 110, 0.18);
+  border: 1px solid rgba(59, 130, 246, 0.12);
+}
+
+.result-grade span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.result-grade strong {
+  font-size: 18px;
+  color: #60a5fa;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: rgba(15, 35, 65, 0.58);
+  border: 1px solid rgba(96, 165, 250, 0.12);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.metric-card:hover {
+  background: rgba(22, 48, 83, 0.8);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.metric-card span {
+  font-size: 11px;
+  color: #8da3c0;
+  line-height: 1.4;
+}
+
+.metric-card strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f1f5f9;
+  overflow-wrap: anywhere;
+}
+
+/* SCROLLBAR */
+
+.result-panel.visible::-webkit-scrollbar {
+  width: 5px;
+}
+
+.result-panel.visible::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.result-panel.visible::-webkit-scrollbar-thumb {
+  background: #28466d;
+  border-radius: 10px;
+}
+
+/* MOBILE FALLBACK (< 900px) */
+
+@media (max-width: 900px) {
+  .response-map-content {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .globe-container,
+  .globe-container.shifted {
+    animation: none;
+    transform: none;
+    min-height: 340px;
+  }
+
+  .result-panel.visible {
+    width: 100%;
+    max-width: 100%;
+    animation: none;
+    opacity: 1;
+    transform: none;
+    margin-top: 20px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* .response-map-page {
 
     width: 100%;
     min-height: 100vh;
@@ -22,27 +331,25 @@
 
     flex: 1;
 
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
+    position: relative;
 
     overflow: hidden;
 }
 
 .globe-container {
 
-    width: 100%;
+    position:absolute;
 
-    display: flex;
+    inset:0;
 
-    justify-content: center;
+    display:flex;
 
-    align-items: center;
+    justify-content:center;
+
+    align-items:center;
 }
 
 .result-panel {
 
     display: none;
-}
+} */
